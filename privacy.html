@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>개인정보 처리 — 정리·진행 로드맵</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --ink:#14213d;--ink2:#33415c;--muted:#6b7688;--line:#e6e9f0;
+    --panel:#f7f9fc;--steel:#2c5aa0;--steel-sf:#eaf0f9;
+    --gold:#a9750f;--gold-sf:#f8f0dc;--red:#c0392b;--red-sf:#fbecea;
+    --green:#2e7d55;--green-sf:#e7f3ec;--gray:#8a93a3;--gray-sf:#eef0f3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Pretendard",-apple-system,sans-serif;background:#eef1f5;color:var(--ink);
+    line-height:1.55;-webkit-font-smoothing:antialiased;padding:30px 16px}
+  .page{max-width:860px;margin:0 auto;background:#fff;padding:42px 46px 36px;
+    border-radius:6px;box-shadow:0 4px 26px rgba(20,33,61,.09)}
+
+  .eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--steel);text-transform:uppercase}
+  h1{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:7px 0 4px}
+  .sub{font-size:13px;color:var(--muted);margin-bottom:24px}
+
+  .stage{position:relative}
+  .down{display:flex;justify-content:center;color:#b6c0d2;font-size:16px;margin:7px 0}
+
+  .stepnum{display:inline-flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:800;color:#fff;background:var(--steel);
+    padding:2px 9px;border-radius:20px;margin-bottom:9px}
+
+  /* premise */
+  .premise{background:var(--ink);color:#fff;border-radius:10px;padding:15px 20px}
+  .premise .pl{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#9db4d8;text-transform:uppercase}
+  .premise h2{font-size:15px;font-weight:800;margin:5px 0 4px}
+  .premise p{font-size:12px;color:#cfd8e8;line-height:1.55}
+  .premise b{color:#fff}
+
+  .block{border:1px solid var(--line);border-radius:10px;padding:15px 18px}
+  .block h3{font-size:14px;font-weight:800;margin-bottom:4px}
+  .block .lead{font-size:12px;color:var(--ink2);margin-bottom:11px}
+
+  /* 3 tracks */
+  .tracks{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px}
+  .tk{border-radius:9px;padding:12px 13px;border:1px solid}
+  .tk.ok{background:var(--green-sf);border-color:#bfe0cc}
+  .tk.mid{background:var(--gold-sf);border-color:#ecdcb3}
+  .tk.no{background:var(--gray-sf);border-color:#d8dde4}
+  .tk .th{font-size:12.5px;font-weight:800;margin-bottom:2px}
+  .tk.ok .th{color:var(--green)} .tk.mid .th{color:var(--gold)} .tk.no .th{color:var(--gray)}
+  .tk .st{font-size:10.5px;color:var(--muted);margin-bottom:7px;font-weight:600}
+  .tk p{font-size:11px;color:var(--ink2);line-height:1.5}
+  .tk .todo{font-size:10.5px;font-weight:700;margin-top:7px;padding-top:6px;border-top:1px dashed rgba(0,0,0,.1)}
+  .tk.ok .todo{color:var(--green)} .tk.mid .todo{color:var(--gold)} .tk.no .todo{color:var(--gray)}
+
+  /* channel/name */
+  .rows{display:flex;flex-direction:column;gap:8px}
+  .r{display:flex;gap:10px;align-items:flex-start;font-size:11.5px;color:var(--ink2);line-height:1.5}
+  .r .rt{flex:0 0 92px;font-weight:800;color:var(--ink)}
+  .r b{color:var(--ink);font-weight:700}
+  .keydec{margin-top:11px;background:var(--steel-sf);border-left:3px solid var(--steel);
+    border-radius:0 7px 7px 0;padding:9px 13px;font-size:11.5px;color:var(--ink2)}
+  .keydec b{color:var(--steel);font-weight:800}
+
+  /* safeguards chips */
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-size:11px;font-weight:600;color:var(--ink2);background:var(--panel);
+    border:1px solid var(--line);border-radius:20px;padding:5px 11px}
+
+  /* gate */
+  .gate{background:var(--red-sf);border:1.5px solid #eec4bd;border-radius:10px;padding:15px 18px}
+  .gate .gl{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;
+    color:var(--red);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+  .gate .gl::before{content:"⚑"}
+  .gate h3{font-size:14px;font-weight:800;margin-bottom:7px;color:var(--ink)}
+  .gate ul{list-style:none}
+  .gate li{font-size:11.5px;color:var(--ink2);padding-left:15px;position:relative;line-height:1.55;margin-bottom:3px}
+  .gate li::before{content:"①②③④⑤".charAt(0)}
+  .gate li:nth-child(1)::before{content:"①"} .gate li:nth-child(2)::before{content:"②"} .gate li:nth-child(3)::before{content:"③"}
+  .gate li::before{position:absolute;left:0;color:var(--red);font-weight:700}
+
+  /* go */
+  .go{background:var(--green-sf);border:1.5px solid #bfe0cc;border-radius:10px;padding:15px 18px;display:flex;gap:14px;align-items:center}
+  .go .gcircle{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800}
+  .go h3{font-size:14px;font-weight:800;color:var(--green);margin-bottom:2px}
+  .go p{font-size:11.5px;color:var(--ink2);line-height:1.5}
+  .go b{color:var(--ink);font-weight:700}
+  .go .poc-def{background:#fff;border:1px solid #cfe6d8;border-radius:6px;padding:6px 10px;margin-bottom:6px;font-size:11px;color:var(--ink2)}
+  .go .poc-def b{color:var(--green)}
+
+  .asset{background:#fff;border:1.5px solid #bfe0cc;border-radius:10px;padding:15px 18px}
+  .asset .al{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--green);text-transform:uppercase}
+  .asset h3{font-size:14px;font-weight:800;margin:5px 0 12px;color:var(--ink)}
+  .asset .phase{display:flex;align-items:stretch;gap:11px}
+  .asset .ph{flex:1;border-radius:8px;padding:11px 13px}
+  .asset .ph.before{background:var(--gray-sf);border:1px solid #d8dde4}
+  .asset .ph.after{background:var(--green-sf);border:1px solid #bfe0cc}
+  .asset .pt{font-size:11.5px;font-weight:800;margin-bottom:5px}
+  .asset .before .pt{color:var(--gray)} .asset .after .pt{color:var(--green)}
+  .asset .ph p{font-size:11px;color:var(--ink2);line-height:1.5}
+  .asset .ph b{color:var(--ink);font-weight:700}
+  .asset .flip{display:flex;align-items:center;font-size:12px;font-weight:800;color:var(--green);flex:0 0 auto;white-space:nowrap}
+  .asset .asset-note{margin-top:11px;font-size:11px;color:var(--ink2);background:var(--panel);border-radius:7px;padding:9px 12px}
+  .asset .asset-note b{color:var(--green);font-weight:800}
+  @media(max-width:680px){.asset .phase{flex-direction:column}.asset .flip{transform:rotate(90deg)}}
+  .foot{margin-top:20px;font-size:10px;color:var(--muted);text-align:right}
+
+  @media(max-width:680px){.tracks{grid-template-columns:1fr}}
+  @media print{body{background:#fff;padding:0}.page{box-shadow:none;max-width:100%;padding:20px 26px}@page{size:A4;margin:10mm}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="eyebrow">데이터 컴플라이언스 · 진행 로드맵</div>
+  <h1>개인정보 관문 — 무엇을 정리하고 진행하나</h1>
+  <div class="sub">데이터를 쓰기 전에 아래 순서로 정리해야 법적 위험 없이 사업을 시작할 수 있다.</div>
+
+  <!-- PREMISE -->
+  <div class="stage">
+    <div class="premise">
+      <div class="pl">전제 · 계약 구조</div>
+      <h2>‘제3자 제공’이 아니라 ‘처리위탁’으로 간다</h2>
+      <p>고객에게 3자 제공 동의를 받은 적이 없으므로 데이터를 <b>넘겨받을 수 없다</b>. 캐피탈사가 데이터 주인을 유지한 채, 우리가 <b>대신 처리하는 수탁사</b>가 되는 위탁계약이 모든 것의 출발점.</p>
+    </div>
+  </div>
+  <div class="down">▼</div>
+
+  <!-- STEP 1: classify -->
+  <div class="stage">
+    <div class="block">
+      <span class="stepnum">STEP 1</span>
+      <h3>캐피탈사 데이터를 ‘마케팅 사용 근거’로 3분류</h3>
+      <div class="lead">위탁계약을 맺어도, 원래 마케팅에 쓸 권한이 있는 데이터만 쓸 수 있다. 그래서 먼저 나눈다.</div>
+      <div class="tracks">
+        <div class="tk ok">
+          <div class="th">① 마케팅 동의자</div>
+          <div class="st">동의 완료</div>
+          <p>전 채널 즉시 사용 가능. 논란 없음.</p>
+          <div class="todo">→ PoC 코어 타겟으로 확정</div>
+        </div>
+        <div class="tk mid">
+          <div class="th">② 비동의자</div>
+          <div class="st">동의 없음 · 회색지대</div>
+          <p>‘양립가능성(만기 갱신 안내)’·‘기존거래 예외’로 제한적 사용 가능.</p>
+          <div class="todo">→ 법무 확인 후 개방</div>
+        </div>
+        <div class="tk no">
+          <div class="th">③ 근거 불명</div>
+          <div class="st">동의 여부 불명확</div>
+          <p>상태 확인 전까지 사용 불가.</p>
+          <div class="todo">→ 캐피탈사에 확인 · 불명 시 제외</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="down">▼</div>
+
+  <!-- STEP 2: channel & sender -->
+  <div class="stage">
+    <div class="block">
+      <span class="stepnum">STEP 2</span>
+      <h3>채널과 ‘발송 명의’를 결정</h3>
+      <div class="lead">데이터를 ‘보는 것’과 광고를 ‘보내는 것’은 다른 법의 적용을 받는다. 채널마다 조건이 갈린다.</div>
+      <div class="rows">
+        <div class="r"><span class="rt">전화 안내</span><span>데이터 사용 근거만 있으면 상대적으로 여지가 넓음 (전자적 전송매체 아님).</span></div>
+        <div class="r"><span class="rt">문자·메일·푸시</span><span>수신동의(옵트인)가 원칙. 비동의자는 <b>‘캐피탈사 명의 + 기존거래 예외(6개월·동종)’</b> 조건을 충족해야 발송 가능.</span></div>
+      </div>
+      <div class="keydec"><b>핵심 결정 —</b> 광고 발송 명의를 누구로 할 것인가. <b>우리 명의</b>면 비동의자 발송이 막히고, <b>캐피탈사 명의(우리는 위탁 수행)</b>면 기존거래 예외와 위탁 구조가 둘 다 살아난다.</div>
+    </div>
+  </div>
+  <div class="down">▼</div>
+
+  <!-- STEP 3: safeguards -->
+  <div class="stage">
+    <div class="block">
+      <span class="stepnum">STEP 3</span>
+      <h3>안전장치를 계약·시스템에 심는다</h3>
+      <div class="lead">캐피탈사의 데이터 유출 우려를 구조적으로 없애고, 협상 신뢰를 만드는 장치.</div>
+      <div class="chips">
+        <span class="chip">필요 최소 항목만 수집</span>
+        <span class="chip">분리된 격리 보안환경</span>
+        <span class="chip">목적 외 사용·재제공 금지</span>
+        <span class="chip">보관기간 후 파기 의무</span>
+        <span class="chip">캐피탈사 감사권 부여</span>
+        <span class="chip">사고 시 책임·배상 명시</span>
+      </div>
+    </div>
+  </div>
+  <div class="down">▼</div>
+
+  <!-- GATE: legal -->
+  <div class="stage">
+    <div class="gate">
+      <span class="gl">반드시 통과해야 하는 관문</span>
+      <h3>개인정보 전문 법무 검토</h3>
+      <ul>
+        <li>위탁 구조의 <b>‘이익 귀속’ 회색지대</b> — 전환이 결국 우리 이익인데 위탁이 맞는가</li>
+        <li><b>비동의자 트랙</b>의 양립가능성·기존거래 예외 적용 가능 여부</li>
+        <li>위탁계약 문구 · 캐피탈사 약관상 마케팅 활용 근거 확인</li>
+      </ul>
+    </div>
+  </div>
+  <div class="down">▼</div>
+
+  <!-- GO: PoC -->
+  <div class="stage">
+    <div class="go">
+      <div class="gcircle">GO</div>
+      <div>
+        <h3>PoC 실행 — 동의자 소량부터</h3>
+        <p class="poc-def"><b>PoC(Proof of Concept)</b> = 본격 투자 전에 <b>소규모로 먼저 시험</b>해 “이게 실제로 되는지” 검증하는 것.</p>
+        <p>처음부터 전체 데이터 X. <b>마케팅 동의자 소량 세그먼트</b>로 전환율과 적법성을 검증한 뒤, 성과 기반으로 데이터·타겟을 단계적으로 확대한다.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="down">▼</div>
+
+  <!-- ASSET: data ownership flips to us -->
+  <div class="stage">
+    <div class="asset">
+      <span class="al">전환 성사 이후 · 데이터 자산화</span>
+      <h3>빌린 데이터가 ‘우리 데이터’가 된다</h3>
+      <div class="phase">
+        <div class="ph before">
+          <div class="pt">전환 전 — 빌린 데이터</div>
+          <p>캐피탈사 데이터(위탁 기반). 채널·사용 근거에 제한이 걸린 상태.</p>
+        </div>
+        <div class="flip">전환 성사 →</div>
+        <div class="ph after">
+          <div class="pt">전환 후 — 우리 데이터</div>
+          <p>고객이 우리와 <b>신차 재리스(신규 계약)</b>를 맺는 순간, <b>우리가 직접 개인정보·마케팅 동의를 수령</b>한다. 이후엔 우리 first-party 자산으로 <b>자유롭게 관리</b>하고, 다음 만기엔 <b>캐피탈 데이터 없이도 직접 재전환</b>한다.</p>
+        </div>
+      </div>
+      <div class="asset-note">→ 전환이 쌓일수록 <b>빌린 데이터 의존은 줄고, 우리 소유 고객 DB는 커진다.</b> 데이터 리스크가 시간이 갈수록 스스로 해소되는 구조.</div>
+    </div>
+  </div>
+
+  <div class="foot">※ 본 로드맵은 진행 순서 정리용이며, 각 단계의 적법성은 개인정보 전문 법무의 최종 검토를 전제로 함</div>
+
+</div>
+</body>
+</html>

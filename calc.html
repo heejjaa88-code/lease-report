@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>에이전시 vs 자체 팀 손익분기 계산기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --ink:#14213d;--muted:#6b7688;--line:#e2e6ee;--panel:#f6f8fb;
+    --steel:#2c5aa0;--steel-soft:#e8eef8;--gold:#b4801a;--gold-soft:#f6efdd;
+    --agency:#c0392b;--inhouse:#2e8b57;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Pretendard",-apple-system,sans-serif;background:#eef1f5;color:var(--ink);
+    line-height:1.5;-webkit-font-smoothing:antialiased;padding:24px 14px}
+  .wrap{max-width:960px;margin:0 auto;background:#fff;border-radius:8px;
+    box-shadow:0 4px 24px rgba(20,33,61,.08);overflow:hidden}
+  header{background:var(--ink);color:#fff;padding:20px 26px}
+  header .eb{font-size:10px;font-weight:700;letter-spacing:.16em;color:#9db4d8}
+  header h1{font-size:19px;font-weight:800;margin-top:4px}
+  header p{font-size:12px;color:#b9c6dc;margin-top:3px}
+  .body{display:grid;grid-template-columns:300px 1fr;gap:0}
+  @media(max-width:780px){.body{grid-template-columns:1fr}}
+
+  .inputs{background:var(--panel);border-right:1px solid var(--line);padding:20px 22px}
+  .igroup{margin-bottom:16px}
+  .igroup .gt{font-size:10px;font-weight:800;letter-spacing:.05em;color:var(--steel);text-transform:uppercase;margin-bottom:9px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+  label{display:block;font-size:12px;color:var(--ink);margin-bottom:11px}
+  label .lb{display:flex;justify-content:space-between;margin-bottom:3px}
+  label .lb .u{font-size:10px;color:var(--muted)}
+  .ig-in{position:relative}
+  input[type=number]{width:100%;padding:6px 30px 6px 9px;border:1px solid var(--line);border-radius:5px;
+    font-family:inherit;font-size:13px;color:var(--ink);background:#fff}
+  input[type=number]:focus{outline:none;border-color:var(--steel)}
+  .ig-in .suf{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--muted);pointer-events:none}
+  input[type=range]{width:100%;accent-color:var(--steel);margin-top:2px}
+  .pct-sum{font-size:11px;line-height:1.6;margin-top:2px;padding:8px 10px;border-radius:5px;background:#fff;border:1px solid var(--line)}
+  .pct-sum b{font-weight:700}
+
+  .results{padding:22px 26px}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+  .kpi{border:1px solid var(--line);border-radius:8px;padding:13px 15px}
+  .kpi .k{font-size:11px;color:var(--muted);font-weight:600}
+  .kpi .v{font-size:24px;font-weight:800;margin-top:3px;letter-spacing:-.02em}
+  .kpi .s{font-size:11px;color:var(--muted);margin-top:2px}
+  .kpi.hl{background:var(--gold-soft);border-color:#eaddbf}
+  .kpi.hl .v{color:var(--gold)}
+  .kpi.verdict .v{font-size:18px}
+
+  .chart-box{border:1px solid var(--line);border-radius:8px;padding:14px 16px 8px;margin-bottom:16px}
+  .chart-box .ct{font-size:11px;font-weight:700;color:var(--ink);margin-bottom:2px}
+  .chart-box .cl{font-size:10.5px;color:var(--muted);margin-bottom:8px}
+  .legend{display:flex;gap:16px;font-size:11px;margin-top:6px}
+  .legend i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+  svg{width:100%;height:auto;display:block}
+
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .card{border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+  .card.a{border-top:3px solid var(--agency)} .card.b{border-top:3px solid var(--inhouse)}
+  .card h4{font-size:12px;font-weight:800;margin-bottom:8px}
+  .card .row{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:4px}
+  .card .row b{color:var(--ink);font-weight:600}
+  .card .tot{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-top:7px;padding-top:7px;border-top:1px solid var(--line)}
+
+  .note{font-size:10.5px;color:var(--muted);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+  .warn{color:var(--agency);font-weight:700}
+
+  @media print{body{background:#fff;padding:0}.wrap{box-shadow:none}@page{size:A4;margin:10mm}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eb">투자 의사결정 · 손익분기 분석</div>
+    <h1>에이전시 위탁 vs 자체 CRM 팀</h1>
+    <p>대당 경제성은 마진 대비 %로, 고정비는 금액(만원)으로 입력하세요</p>
+  </header>
+
+  <div class="body">
+    <!-- INPUTS -->
+    <div class="inputs">
+      <div class="igroup">
+        <div class="gt">대당 경제성</div>
+        <label><div class="lb"><span>대당 마진</span><span class="u">%의 기준 금액</span></div>
+          <div class="ig-in"><input type="number" id="margin" value="500"><span class="suf">만원</span></div></label>
+        <label><div class="lb"><span>에이전시 수수료</span><span class="u">마진 대비</span></div>
+          <div class="ig-in"><input type="number" id="agencyP" value="60"><span class="suf">%</span></div></label>
+        <label><div class="lb"><span>캐피탈사 정산</span><span class="u">마진 대비</span></div>
+          <div class="ig-in"><input type="number" id="capitalP" value="20"><span class="suf">%</span></div></label>
+        <label><div class="lb"><span>기타 변동비</span><span class="u">대당 정액</span></div>
+          <div class="ig-in"><input type="number" id="varW" value="20"><span class="suf">만원</span></div></label>
+        <div class="pct-sum" id="pctsum"></div>
+      </div>
+      <div class="igroup">
+        <div class="gt">월 고정비 (자체 팀)</div>
+        <label><div class="lb"><span>팀 인원</span><span class="u">명</span></div>
+          <div class="ig-in"><input type="number" id="ppl" value="5"><span class="suf">명</span></div></label>
+        <label><div class="lb"><span>1인 월 인건비</span><span class="u">4대보험 등 포함</span></div>
+          <div class="ig-in"><input type="number" id="sal" value="450"><span class="suf">만원</span></div></label>
+        <label><div class="lb"><span>시스템·사무·기타</span><span class="u">월</span></div>
+          <div class="ig-in"><input type="number" id="sys" value="250"><span class="suf">만원</span></div></label>
+      </div>
+      <div class="igroup">
+        <div class="gt">예상 물량</div>
+        <label><div class="lb"><span>월 계약 대수</span><span class="u" id="v_vol">20대</span></div>
+          <input type="range" id="vol" min="0" max="60" value="20"></label>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="results">
+      <div class="kpis">
+        <div class="kpi hl"><div class="k">손익분기 대수 / 월</div><div class="v" id="be">–</div><div class="s" id="be_sub"></div></div>
+        <div class="kpi verdict"><div class="k">현재 예상 물량 판정</div><div class="v" id="verdict">–</div><div class="s" id="verdict_sub"></div></div>
+      </div>
+
+      <div class="chart-box">
+        <div class="ct">월 순이익 비교 곡선</div>
+        <div class="cl">두 선이 교차하는 지점이 손익분기. 그 오른쪽부터 자체 팀이 유리합니다.</div>
+        <svg id="chart" viewBox="0 0 560 240"></svg>
+        <div class="legend">
+          <span><i style="background:var(--agency)"></i>에이전시 유지</span>
+          <span><i style="background:var(--inhouse)"></i>자체 팀</span>
+          <span style="color:var(--muted)"><i style="background:var(--muted)"></i>손익분기점</span>
+        </div>
+      </div>
+
+      <div class="compare">
+        <div class="card a"><h4>에이전시 유지</h4>
+          <div class="row"><span>대당 우리 몫</span><b id="a_per">–</b></div>
+          <div class="row"><span>월 고정비</span><b>0</b></div>
+          <div class="tot"><span>월 순이익</span><span id="a_month">–</span></div>
+        </div>
+        <div class="card b"><h4>자체 팀</h4>
+          <div class="row"><span>대당 우리 몫</span><b id="b_per">–</b></div>
+          <div class="row"><span>월 고정비</span><b id="b_fix">–</b></div>
+          <div class="tot"><span>월 순이익</span><span id="b_month">–</span></div>
+        </div>
+      </div>
+
+      <div class="note" id="note"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const won=n=>Math.round(n).toLocaleString('ko-KR');
+['margin','agencyP','capitalP','varW','ppl','sal','sys','vol'].forEach(id=>$(id).addEventListener('input',calc));
+
+function calc(){
+  const margin=+$('margin').value;
+  const agP=+$('agencyP').value/100, caP=+$('capitalP').value/100, varW=+$('varW').value;
+  const ppl=+$('ppl').value, sal=+$('sal').value, sys=+$('sys').value, vol=+$('vol').value;
+  $('v_vol').textContent=vol+'대';
+
+  const fixed = ppl*sal + sys;
+  const agencyPer  = margin*(1-agP);              // 에이전시 모델 대당 우리 몫
+  const inhousePer = margin*(1-caP) - varW;       // 자체 모델 대당 우리 몫
+  const perAdvantage = margin*(agP-caP) - varW;   // 대당 우위
+  const be = perAdvantage>0 ? fixed/perAdvantage : Infinity;
+
+  const aMonth = agencyPer*vol;
+  const bMonth = inhousePer*vol - fixed;
+  const diff = bMonth - aMonth;
+
+  // pct summary
+  const inhousePct=Math.round((inhousePer/margin)*100), agencyPct=Math.round((1-agP)*100);
+  $('pctsum').innerHTML=`마진 ${won(margin)}만원 중 <b>실제로 회사에 남는 돈</b><br>`+
+    `· 에이전시에 맡기면 → <b style="color:var(--agency)">${won(agencyPer)}만원</b> <span style="color:#9aa3b2">(${agencyPct}%)</span><br>`+
+    `· 우리가 직접 하면 → <b style="color:var(--inhouse)">${won(inhousePer)}만원</b> <span style="color:#9aa3b2">(${inhousePct}%)</span>`;
+
+  // break-even
+  if(perAdvantage<=0){
+    $('be').textContent='∞';
+    $('be_sub').innerHTML='<span class="warn">대당 우위 ≤ 0 → 자체가 유리해질 수 없음</span>';
+  }else{
+    $('be').textContent=Math.ceil(be)+'대';
+    $('be_sub').textContent=`1인당 월 ${(be/ppl).toFixed(1)}대 필요`;
+  }
+
+  // verdict
+  if(diff>0){
+    $('verdict').textContent='자체 팀 유리'; $('verdict').style.color='var(--inhouse)';
+    $('verdict_sub').textContent=`월 +${won(diff)}만원 · 연 +${won(diff*12)}만원`;
+  }else if(diff<0){
+    $('verdict').textContent='에이전시 유리'; $('verdict').style.color='var(--agency)';
+    $('verdict_sub').textContent=`월 ${won(diff)}만원 · 연 ${won(diff*12)}만원`;
+  }else{$('verdict').textContent='동일';$('verdict_sub').textContent='';}
+
+  // cards
+  $('a_per').textContent=won(agencyPer)+'만'; $('a_month').textContent=won(aMonth)+'만원';
+  $('b_per').textContent=won(inhousePer)+'만'; $('b_fix').textContent='−'+won(fixed)+'만';
+  $('b_month').textContent=(bMonth>=0?'':'−')+won(Math.abs(bMonth))+'만원';
+  $('a_month').style.color=aMonth>=0?'var(--ink)':'var(--agency)';
+  $('b_month').style.color=bMonth>=0?'var(--inhouse)':'var(--agency)';
+
+  const extra = perAdvantage>0
+    ? `현재 가정에서 월 <b>${Math.ceil(be)}대</b>를 넘기면 자체 팀이 이득입니다. 다만 팀은 첫 달부터 이 물량을 못 채우므로, 손익분기 판단은 <b>램프업 3~6개월차</b> 기준으로 보세요.`
+    : `대당 우위가 0 이하입니다. 에이전시 수수료보다 캐피탈 정산+변동비가 크면 자체 전환 의미가 없습니다 — 정산율부터 조정하세요.`;
+  $('note').innerHTML = extra + ` <span class="warn">※ 캐피탈 데이터가 에이전시가 못 잡던 신규 풀이면, '대체'가 아니라 순증이라 실제 이득은 더 큽니다.</span>`;
+
+  drawChart(agencyPer, inhousePer, fixed, be);
+}
+
+function drawChart(agencyPer, inhousePer, fixed, be){
+  const W=560,H=240, pl=52,pr=16,pt=14,pb=30, maxX=60;
+  const yA=x=>agencyPer*x, yB=x=>inhousePer*x-fixed;
+  let ymax=Math.max(yA(0),yA(maxX),yB(0),yB(maxX),10), ymin=Math.min(yA(0),yB(0),0);
+  const pad=(ymax-ymin)*0.08; ymax+=pad; ymin-=pad;
+  const X=x=>pl+(x/maxX)*(W-pl-pr);
+  const Y=v=>pt+(1-(v-ymin)/(ymax-ymin))*(H-pt-pb);
+  let g='';
+  if(ymin<0&&ymax>0){const zy=Y(0);g+=`<line x1="${pl}" y1="${zy}" x2="${W-pr}" y2="${zy}" stroke="#cbd3e0" stroke-dasharray="3 3"/>`;}
+  g+=`<line x1="${pl}" y1="${pt}" x2="${pl}" y2="${H-pb}" stroke="#cbd3e0"/>`;
+  g+=`<line x1="${pl}" y1="${H-pb}" x2="${W-pr}" y2="${H-pb}" stroke="#cbd3e0"/>`;
+  for(let x=0;x<=maxX;x+=15){g+=`<text x="${X(x)}" y="${H-pb+15}" font-size="9" fill="#6b7688" text-anchor="middle">${x}대</text>`;}
+  g+=`<line x1="${X(0)}" y1="${Y(yA(0))}" x2="${X(maxX)}" y2="${Y(yA(maxX))}" stroke="#c0392b" stroke-width="2.2"/>`;
+  g+=`<line x1="${X(0)}" y1="${Y(yB(0))}" x2="${X(maxX)}" y2="${Y(yB(maxX))}" stroke="#2e8b57" stroke-width="2.2"/>`;
+  if(isFinite(be)&&be<=maxX){
+    const bx=X(be),by=Y(yA(be));
+    g+=`<line x1="${bx}" y1="${pt}" x2="${bx}" y2="${H-pb}" stroke="#6b7688" stroke-dasharray="4 3"/>`;
+    g+=`<circle cx="${bx}" cy="${by}" r="4" fill="#14213d"/>`;
+    g+=`<text x="${bx}" y="${pt+11}" font-size="10" font-weight="700" fill="#14213d" text-anchor="${be>maxX*0.8?'end':'middle'}">${Math.ceil(be)}대</text>`;
+  }
+  const cv=+$('vol').value, cx=X(cv);
+  g+=`<line x1="${cx}" y1="${pt}" x2="${cx}" y2="${H-pb}" stroke="#2c5aa0" opacity="0.35"/>`;
+  g+=`<text x="${cx}" y="${H-pb-4}" font-size="9" fill="#2c5aa0" text-anchor="middle">예상 ${cv}대</text>`;
+  g+=`<text x="${pl-6}" y="${Y(ymax)+4}" font-size="9" fill="#6b7688" text-anchor="end">${won(ymax)}</text>`;
+  g+=`<text x="${pl-6}" y="${Y(ymin)+4}" font-size="9" fill="#6b7688" text-anchor="end">${won(ymin)}</text>`;
+  $('chart').innerHTML=g;
+}
+calc();
+</script>
+</body>
+</html>

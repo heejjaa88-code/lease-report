@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>캐피탈사 제휴 리스 전환판매 — 대표 보고</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --ink:#14213d;--ink2:#33415c;--muted:#6b7688;--line:#e6e9f0;
+    --panel:#f7f9fc;--steel:#2c5aa0;--steel-sf:#eaf0f9;
+    --gold:#a9750f;--gold-sf:#f7efdc;--loop:#c0392b;--green:#2e7d55;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Pretendard",-apple-system,sans-serif;background:#eef1f5;color:var(--ink);
+    line-height:1.55;-webkit-font-smoothing:antialiased;padding:30px 16px}
+  .page{max-width:920px;margin:0 auto;background:#fff;padding:44px 48px 34px;
+    border-radius:6px;box-shadow:0 4px 26px rgba(20,33,61,.09)}
+
+  .eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--steel);text-transform:uppercase}
+  h1{font-size:27px;font-weight:800;letter-spacing:-.02em;margin:7px 0 16px}
+
+  /* hero essence */
+  .essence{font-size:16px;line-height:1.7;color:var(--ink2);font-weight:500;
+    padding:16px 20px;background:var(--steel-sf);border-left:4px solid var(--steel);border-radius:0 8px 8px 0}
+  .essence b{color:var(--ink);font-weight:800}
+
+  .sec-label{font-size:11px;font-weight:800;letter-spacing:.03em;color:var(--muted);
+    text-transform:uppercase;margin:26px 0 12px;display:flex;align-items:center;gap:8px}
+  .sec-label::before{content:"";width:14px;height:2px;background:var(--steel);border-radius:2px}
+
+  /* flow */
+  .flow-wrap{position:relative;padding-bottom:34px}
+  .flow{display:flex;gap:0;align-items:stretch}
+  .node{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:13px 13px 14px;text-align:center}
+  .node{position:relative}
+  .node.entry{border-color:#c3d3ec;background:#eef4fb}
+  .node .etag{position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+    font-size:9px;font-weight:800;color:#fff;background:var(--steel);
+    padding:2px 8px;border-radius:20px;letter-spacing:.02em;white-space:nowrap}
+  .node .n{font-size:10px;font-weight:800;color:var(--steel)}
+  .node h3{font-size:14px;font-weight:800;margin:4px 0 3px}
+  .node p{font-size:11px;color:var(--muted);line-height:1.4}
+  .arr{display:flex;align-items:center;justify-content:center;width:24px;color:var(--steel);font-size:17px;font-weight:700}
+  .loop{position:absolute;left:0;right:0;bottom:0;height:30px}
+  .loop svg{width:100%;height:100%;overflow:visible}
+  .loop-label{position:absolute;left:62%;bottom:-3px;transform:translateX(-50%);
+    background:#fff;padding:0 12px;font-size:11.5px;font-weight:700;color:var(--loop)}
+
+  /* two columns */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .box{border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .box.why{background:var(--gold-sf);border-color:#ecdfc0}
+  .box h2{font-size:14px;font-weight:800;margin-bottom:11px}
+  .opt-row{display:flex;gap:10px;margin-bottom:10px}
+  .opt-row . label{}
+  .opt-card{flex:1;background:#fff;border:1px solid #ecdfc0;border-radius:8px;padding:10px 12px}
+  .opt-card.hi{border-color:var(--gold);border-width:1.5px;background:#fffdf7}
+  .opt-card .ot{font-size:11.5px;font-weight:800;margin-bottom:6px}
+  .opt-card.a .ot{color:var(--muted)} .opt-card.hi .ot{color:var(--gold)}
+  .opt-card li{font-size:10.5px;color:var(--ink2);list-style:none;padding-left:11px;position:relative;line-height:1.5;margin-bottom:2px}
+  .opt-card li::before{content:"·";position:absolute;left:2px;font-weight:800;color:#c7b98e}
+  .opt-card.hi li::before{color:var(--gold)}
+  .why p{font-size:11.5px;color:var(--ink2);margin-top:2px;line-height:1.55}
+  .why .fn{font-size:10px;color:var(--muted);margin-top:9px;border-top:1px dashed #e0d4b4;padding-top:7px}
+
+  .win{display:flex;flex-direction:column;gap:11px}
+  .win .item{display:flex;gap:10px}
+  .win .tag{flex:0 0 58px;font-size:11px;font-weight:800;padding-top:1px}
+  .win .tag.us{color:var(--steel)} .win .tag.cap{color:var(--gold)} .win .tag.cus{color:var(--green)}
+  .win .item p{font-size:12px;color:var(--ink2);line-height:1.5}
+  .win .item b{color:var(--ink);font-weight:700}
+
+  /* risk bar */
+  .risk{margin-top:22px;background:var(--ink);color:#fff;border-radius:10px;padding:15px 20px;display:flex;gap:14px;align-items:flex-start}
+  .risk .rl{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#f0b7ae;text-transform:uppercase;flex:0 0 auto;padding-top:2px}
+  .risk p{font-size:12.5px;line-height:1.6;color:#dbe3f0}
+  .risk b{color:#fff;font-weight:700}
+
+  /* next */
+  .next{margin-top:16px;display:flex;justify-content:space-between;align-items:center;
+    background:var(--steel-sf);border-radius:10px;padding:14px 20px}
+  .next .lbl{font-size:11px;font-weight:800;color:var(--steel);letter-spacing:.05em}
+  .next .txt{font-size:13px;font-weight:600;color:var(--ink)}
+
+  .pocnote{margin-top:8px;font-size:10.5px;color:var(--muted);padding:0 4px}
+  .pocnote b{color:var(--steel);font-weight:700}
+  .foot{margin-top:16px;font-size:10px;color:var(--muted);text-align:right}
+  .foot .w{color:var(--loop);font-weight:600}
+
+  @media(max-width:720px){.flow{flex-direction:column}.arr{transform:rotate(90deg);width:auto;height:18px}.loop{display:none}.cols{grid-template-columns:1fr}}
+  @media print{body{background:#fff;padding:0}.page{box-shadow:none;max-width:100%;padding:22px 28px}@page{size:A4;margin:11mm}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="eyebrow">신규 고객 유치 전략 · 대표 보고</div>
+  <h1>캐피탈사 제휴 리스 전환판매 사업</h1>
+
+  <div class="essence">
+    캐피탈사의 <b>리스 만기 도래 고객</b>을 우리 CRM으로 관리해, <b>다시 우리 리스로 재계약</b>시키는 사업이다.
+    만기 고객이라는 <b>새 영업 파이</b>를 우리 매출로 전환하는 것이 목표.
+  </div>
+
+  <!-- FLOW -->
+  <div class="sec-label">어떻게 돌아가는가</div>
+  <div class="flow-wrap">
+    <div class="flow">
+      <div class="node entry"><span class="etag">신규 진입</span><div class="n">STEP 1</div><h3>데이터 확보</h3><p>캐피탈사에서 만기 임박 고객 정보 수령</p></div>
+      <div class="arr">→</div>
+      <div class="node"><div class="n">STEP 2</div><h3>CRM 컨택</h3><p>만기 시점에 맞춰 재계약 제안</p></div>
+      <div class="arr">→</div>
+      <div class="node"><div class="n">STEP 3</div><h3>전환 성사</h3><p>리스 연장 또는 신차로 재리스</p></div>
+      <div class="arr">→</div>
+      <div class="node"><div class="n">STEP 4</div><h3>다음 주기</h3><p>우리 데이터로 다음 만기에 또 전환</p></div>
+    </div>
+    <div class="loop">
+      <svg viewBox="0 0 900 30" preserveAspectRatio="none">
+        <path d="M 800 0 C 800 26,800 26,770 26 L 367 26 C 337 26,337 26,337 0" fill="none" stroke="var(--loop)" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <path d="M 332 7 L 337 0 L 342 7 Z" fill="var(--loop)"/>
+      </svg>
+      <div class="loop-label">↻ 재전환은 STEP 2부터 — 데이터 이미 우리 것 (STEP 1 불필요)</div>
+    </div>
+  </div>
+
+  <!-- TWO COLUMNS -->
+  <div class="cols">
+    <!-- WHY in-house -->
+    <div class="box why">
+      <h2>파이를 키우는 두 가지 방법</h2>
+      <p style="margin-top:0;margin-bottom:11px">캐피탈 데이터로 <b>전환 파이 자체를 키우는</b> 것이 목표. 이 파이를 돌리는 방식은 둘.</p>
+      <div class="opt-row">
+        <div class="opt-card a">
+          <div class="ot">현행 유지 · 에이전시</div>
+          <li>계약당 수수료 지급 (변동비)</li>
+          <li>고정비 없음</li>
+          <li>파이 커질수록 유출도 증가</li>
+        </div>
+        <div class="opt-card hi">
+          <div class="ot">CRM 팀 신설</div>
+          <li>마진을 회사가 확보</li>
+          <li>인건비 등 고정비 발생</li>
+          <li>물량 늘수록 대당 비용 ↓</li>
+        </div>
+      </div>
+      <p>전환 물량이 <b>손익분기</b>를 넘으면 자체 팀이 이득. 정확한 분기점은 <b>에이전시 실제 수수료율 확인 후 산출</b>한다.</p>
+    </div>
+
+    <!-- 3-party win -->
+    <div class="box">
+      <h2>누가 이득을 보나</h2>
+      <div class="win">
+        <div class="item"><div class="tag us">우리</div><p>에이전시 수수료 <b>내재화</b> + 캐피탈 데이터로 <b>신규 고객 지속 유입</b></p></div>
+        <div class="item"><div class="tag cap">캐피탈사</div><p>만기 이탈 방어로 <b>자산 유지</b> · 차량 반납 감소로 <b>중고 처분 손실 방지</b> · 신차 재리스 <b>신규 수익</b></p></div>
+        <div class="item"><div class="tag cus">고객</div><p>만기 시점에 딱 맞춘 <b>재계약·갈아타기 편의</b></p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RISK -->
+  <div class="risk">
+    <div class="rl">단 하나의 관문</div>
+    <p><b>개인정보.</b> 데이터를 '넘겨받는' 게 아니라, 캐피탈사가 주인을 유지한 채 우리가 대신 처리하는 <b>‘처리위탁’ 구조</b>로 설계해 해소한다. <b>마케팅 동의 고객부터</b> 시작해 법적 위험을 낮춘다.</p>
+  </div>
+
+  <div class="foot"><span class="w">※ 데이터 법적 구조는 개인정보 전문 법무 검토를 전제로 함</span></div>
+
+</div>
+</body>
+</html>
