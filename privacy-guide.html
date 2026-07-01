@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>개인정보 관문 — 처음부터 이해하는 해설서</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --ink:#14213d;--ink2:#33415c;--muted:#6b7688;--line:#e6e9f0;
+    --panel:#f7f9fc;--steel:#2c5aa0;--steel-sf:#eaf0f9;
+    --gold:#a9750f;--gold-sf:#f8f0dc;--red:#c0392b;--red-sf:#fbecea;
+    --green:#2e7d55;--green-sf:#e7f3ec;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Pretendard",-apple-system,sans-serif;background:#eef1f5;color:var(--ink);
+    line-height:1.72;-webkit-font-smoothing:antialiased;padding:30px 16px}
+  .page{max-width:760px;margin:0 auto;background:#fff;padding:46px 50px 40px;
+    border-radius:6px;box-shadow:0 4px 26px rgba(20,33,61,.09)}
+
+  .eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--steel);text-transform:uppercase}
+  h1{font-size:25px;font-weight:800;letter-spacing:-.02em;margin:8px 0 6px}
+  .lead{font-size:14px;color:var(--muted);line-height:1.65;padding-bottom:22px;border-bottom:2px solid var(--ink);margin-bottom:8px}
+
+  h2{font-size:17px;font-weight:800;margin:30px 0 10px;padding-top:4px;display:flex;gap:10px;align-items:baseline}
+  h2 .qn{flex:0 0 auto;font-size:12px;font-weight:800;color:#fff;background:var(--steel);
+    width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;position:relative;top:-1px}
+  p{font-size:13.5px;color:var(--ink2);margin-bottom:11px}
+  p b{color:var(--ink);font-weight:700}
+  .term{background:var(--steel-sf);color:var(--steel);font-weight:700;padding:0 4px;border-radius:3px}
+
+  .analogy{background:var(--gold-sf);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;
+    padding:14px 18px;margin:14px 0}
+  .analogy .at{font-size:11px;font-weight:800;color:var(--gold);letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+  .analogy p{font-size:13px;color:var(--ink2);margin-bottom:6px}
+  .analogy p:last-child{margin-bottom:0}
+  .analogy b{color:var(--ink)}
+
+  .key{background:var(--steel-sf);border-radius:9px;padding:13px 17px;margin:14px 0}
+  .key .kt{font-size:11px;font-weight:800;color:var(--steel);letter-spacing:.04em;text-transform:uppercase;margin-bottom:5px}
+  .key p{font-size:13px;color:var(--ink2);margin-bottom:0}
+  .key b{color:var(--steel)}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+  .two .c{border:1px solid var(--line);border-radius:9px;padding:13px 15px}
+  .two .c.x{background:#fbf3f2;border-color:#eecac4}
+  .two .c.o{background:var(--green-sf);border-color:#bfe0cc}
+  .two .c .h{font-size:13px;font-weight:800;margin-bottom:6px}
+  .two .c.x .h{color:var(--red)} .two .c.o .h{color:var(--green)}
+  .two .c p{font-size:12px;line-height:1.55;margin-bottom:0}
+
+  ul{margin:6px 0 12px;padding-left:2px;list-style:none}
+  li{font-size:13.5px;color:var(--ink2);padding-left:20px;position:relative;line-height:1.65;margin-bottom:7px}
+  li::before{content:"";position:absolute;left:4px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--steel)}
+  li b{color:var(--ink);font-weight:700}
+
+  .warn{background:var(--red-sf);border:1px solid #eec4bd;border-radius:9px;padding:13px 17px;margin:16px 0}
+  .warn .wt{font-size:11px;font-weight:800;color:var(--red);letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px}
+  .warn p{font-size:12.5px;color:var(--ink2);margin-bottom:0}
+  .warn b{color:var(--red)}
+
+  .final{background:var(--ink);color:#fff;border-radius:10px;padding:18px 22px;margin-top:26px}
+  .final h3{font-size:15px;font-weight:800;margin-bottom:10px}
+  .final li{color:#cfd8e8;font-size:13px}
+  .final li::before{background:#7fa0cf}
+  .final li b{color:#fff}
+
+  .foot{margin-top:22px;font-size:10.5px;color:var(--muted);text-align:right}
+
+  @media(max-width:640px){.two{grid-template-columns:1fr}.page{padding:32px 24px}}
+  @media print{body{background:#fff;padding:0}.page{box-shadow:none;max-width:100%;padding:22px 26px}@page{size:A4;margin:12mm}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="eyebrow">데이터 컴플라이언스 · 해설서</div>
+  <h1>개인정보 관문, 처음부터 이해하기</h1>
+  <p class="lead">고객 정보는 아무나 아무렇게나 쓸 수 없다 — 법이 보호하기 때문이다. 우리는 <b style="color:var(--ink)">캐피탈사의 고객(=남의 고객)</b> 정보를 마케팅에 쓰려는 것이라, “무슨 근거로 쓸 수 있는가”를 먼저 정리해야 한다. 이 문서는 개인정보를 전혀 몰라도 이해되도록 처음부터 설명한다.</p>
+
+  <h2><span class="qn">1</span>넘어야 할 벽은 ‘두 개’다</h2>
+  <p>개인정보는 서로 다른 두 단계에서 규제받는다. 이 둘을 섞으면 판단이 꼬인다.</p>
+  <ul>
+    <li><b>벽 1 — 데이터를 ‘쓰는’ 것</b> (개인정보보호법): 고객 정보를 마케팅 목적으로 이용해도 되는가?</li>
+    <li><b>벽 2 — 광고를 ‘보내는’ 것</b> (정보통신망법): 문자·이메일·앱 푸시로 광고를 보내려면, ‘광고 받겠다’는 <span class="term">사전 동의(옵트인)</span>가 있어야 한다.</li>
+  </ul>
+  <div class="analogy">
+    <div class="at">쉽게 말하면</div>
+    <p><b>재료(데이터)를 쓸 수 있는 것</b>과, <b>그 요리를 손님 집까지 배달(광고 발송)하는 것</b>은 서로 다른 허가가 필요하다.</p>
+    <p>데이터를 쓸 수 있어도, 문자를 보내려면 조건이 하나 더 붙을 수 있다는 뜻.</p>
+  </div>
+
+  <h2><span class="qn">2</span>가장 중요한 개념 — ‘넘겨받는다’가 아니라 ‘대신 처리한다’</h2>
+  <p>캐피탈사 데이터를 우리가 쓰는 방법은 법적으로 딱 두 가지다.</p>
+  <div class="two">
+    <div class="c x">
+      <div class="h">제3자 제공 ✕</div>
+      <p>데이터를 우리에게 <b>넘겨주는</b> 것. 소유권이 우리로 넘어온다. → 고객 한 명 한 명에게 “OO리스사에 내 정보 줘도 됨” 동의를 다시 받아야 함. 현실적으로 불가능.</p>
+    </div>
+    <div class="c o">
+      <div class="h">처리위탁 ○</div>
+      <p>데이터 주인은 <b>캐피탈사 그대로</b>. 우리는 캐피탈사를 ‘대신해’ 마케팅을 수행하는 대행사. → 위탁계약과 고지만으로 가능.</p>
+    </div>
+  </div>
+  <div class="analogy">
+    <div class="at">집 열쇠 비유</div>
+    <p><b>제3자 제공</b> = 집을 <b>팔아 넘기는</b> 것. 이제 그 집은 산 사람 것이다.</p>
+    <p><b>처리위탁</b> = 집 열쇠를 <b>청소업체에 맡겨 청소만 시키는</b> 것. 집은 여전히 내 것이고, 청소부는 내가 시킨 일만 한다.</p>
+    <p style="margin-top:8px;font-weight:700;color:var(--ink)">→ 우리는 ‘청소업체’ 포지션이다. 데이터를 소유하지 않고, 캐피탈사가 시킨 마케팅만 대신한다.</p>
+  </div>
+
+  <h2><span class="qn">3</span>왜 우리는 ‘처리위탁’만 가능한가</h2>
+  <p>고객이 리스 계약을 할 때, “내 정보를 나중에 다른 리스사(우리)에 넘겨도 된다”고 동의한 적이 없다. 그래서 <b>제3자 제공의 문은 닫혀 있다</b>. 남은 길은 처리위탁뿐. 이것이 이 사업 구조의 대전제다.</p>
+
+  <h2><span class="qn">4</span>위탁계약이 있어도 ‘아무 데이터나’ 못 쓴다</h2>
+  <p>흔한 오해: “위탁계약만 맺으면 데이터를 다 쓸 수 있다.” → <b>아니다.</b> 자물쇠가 두 개다.</p>
+  <ul>
+    <li><b>자물쇠 1 (자격)</b> — 위탁계약. 우리가 데이터를 처리할 ‘자격’. (제3자 제공을 피하는 장치)</li>
+    <li><b>자물쇠 2 (권한)</b> — 마케팅 사용 근거. 그 데이터를 ‘마케팅에 써도 되는가’.</li>
+  </ul>
+  <div class="key">
+    <div class="kt">핵심</div>
+    <p>위탁은 캐피탈사의 권한을 <b>‘빌리는’</b> 것이다. 캐피탈사가 원래 그 데이터를 마케팅에 쓸 수 있는 범위 안에서만 우리가 대신할 수 있다. <b>없던 권한을 만들어주지는 않는다.</b></p>
+  </div>
+
+  <h2><span class="qn">5</span>그래서 데이터를 세 갈래로 나눈다</h2>
+  <p>자물쇠 2(마케팅 권한)가 풀렸는지에 따라 캐피탈사 데이터를 분류한다.</p>
+  <ul>
+    <li><b>① 마케팅 동의자</b> — 권한 있음. 바로 사용 가능. 가장 깨끗한 코어 타겟.</li>
+    <li><b>② 비동의자</b> — 동의는 없지만, 예외 규정으로 열릴 수 있음 (다음 항목).</li>
+    <li><b>③ 근거 불명</b> — 상태를 확인하기 전까지는 사용 불가.</li>
+  </ul>
+
+  <h2><span class="qn">6</span>동의 안 한 고객도 쓸 수 있나? — 예외 두 가지</h2>
+  <p>비동의자라고 무조건 못 쓰는 건 아니다. 두 가지 예외가 있다.</p>
+  <ul>
+    <li><b>양립가능성</b> (개인정보보호법): 원래 목적(리스 계약)과 합리적으로 관련 있고, 고객이 <b>예측 가능</b>하며, 피해가 적으면 추가 동의 없이 이용할 수 있다. → ‘만기 임박 고객에게 갱신 안내’는 충분히 예측 가능한 범위라 주장할 여지가 크다.</li>
+    <li><b>기존거래 예외</b> (정보통신망법): 거래했던 고객에게 <b>거래 종료 6개월 내, 같은 종류 상품</b> 안내는 별도 수신동의 없이 보낼 수 있다. 단, ‘거래한 당사자(=캐피탈사)’ 명의여야 한다.</li>
+  </ul>
+  <div class="warn">
+    <div class="wt">주의 — 회색지대</div>
+    <p>이 두 예외는 <b>‘될 수도 있는’ 영역</b>이다. 법무가 보수적으로 보면 좁아질 수 있어, 실제 적용 여부는 <b>변호사 확인이 필수</b>다. 그래서 사업은 ‘동의자’부터 안전하게 시작한다.</p>
+  </div>
+
+  <h2><span class="qn">7</span>문자냐 전화냐 — 채널과 ‘발송 명의’가 갈림길</h2>
+  <p>같은 비동의자라도, 어떤 채널로 접촉하느냐에 따라 가능 여부가 달라진다.</p>
+  <ul>
+    <li><b>전화</b> (사람이 직접 말하는): 전자적 광고 전송이 아니라 규제 결이 다르다. 데이터 사용 근거만 있으면 상대적으로 여지가 넓다.</li>
+    <li><b>문자·이메일·푸시</b>: 옵트인이 원칙. 비동의자는 ‘기존거래 예외’ 조건(캐피탈사 명의·6개월·동종)을 충족해야 발송 가능.</li>
+  </ul>
+  <div class="key">
+    <div class="kt">협상에서 반드시 정할 것</div>
+    <p>광고를 <b>‘누구 이름으로’</b> 보내는가. <b>우리 명의</b>면 비동의자 문자 발송이 막히고, <b>캐피탈사 명의(우리는 대행)</b>면 기존거래 예외와 위탁 구조가 둘 다 살아난다.</p>
+  </div>
+
+  <h2><span class="qn">8</span>캐피탈사를 안심시키는 안전장치</h2>
+  <p>캐피탈사의 가장 큰 공포는 “데이터가 밖으로 샌다”는 것이다. 이를 구조로 없앤다.</p>
+  <ul>
+    <li>필요한 항목만 <b>최소 수집</b> (주민번호 등 민감정보 미수령)</li>
+    <li>분리된 <b>격리 보안환경</b> + 접근권한 관리·암호화·접근로그</li>
+    <li><b>목적 외 사용·재제공 금지</b> (위약 페널티 명문화)</li>
+    <li>보관기간 후 <b>파기 의무</b></li>
+    <li><b>캐피탈사 감사권</b> 부여 (= 통제권은 캐피탈사에 있음)</li>
+  </ul>
+  <p>이건 방어인 동시에 <b>“우리는 컴플라이언스를 안다”는 셀링포인트</b>가 된다.</p>
+
+  <h2><span class="qn">9</span>시간이 지나면 이 문제는 스스로 줄어든다</h2>
+  <p>캐피탈 데이터 의존은 <b>‘최초 진입’에만</b> 필요하다. 고객이 우리와 신규 계약(신차 재리스)을 맺는 순간, <b>우리가 직접 개인정보·마케팅 동의를 받는다</b>. 그 고객은 이제 우리 소유 데이터다.</p>
+  <div class="key" style="background:var(--green-sf)">
+    <div class="kt" style="color:var(--green)">결과</div>
+    <p style="color:var(--ink2)">이후엔 위탁 제약 없이 <b style="color:var(--green)">자유롭게 관리</b>하고, 다음 만기엔 캐피탈 데이터 없이 직접 재전환한다. <b style="color:var(--green)">전환이 쌓일수록 개인정보 관문의 부담이 옅어지는 구조.</b></p>
+  </div>
+
+  <div class="final">
+    <h3>정리 — 이렇게 진행한다</h3>
+    <ul>
+      <li><b>구조</b>: 처리위탁 (데이터를 넘겨받지 않는다)</li>
+      <li><b>시작</b>: 마케팅 동의자부터 (소규모 PoC로 검증)</li>
+      <li><b>확대</b>: 비동의자·예외는 법무 검토를 통과한 뒤</li>
+      <li><b>필수</b>: 개인정보 전문 변호사 검토 — 특히 위탁의 ‘이익 귀속’ 회색지대와 비동의자 트랙</li>
+    </ul>
+  </div>
+
+  <div class="foot">※ 본 문서는 이해를 돕기 위한 해설이며, 각 항목의 적법성은 개인정보 전문 법무의 최종 검토를 전제로 함</div>
+
+</div>
+</body>
+</html>
